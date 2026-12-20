@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نیواد دیجیتال | نسل جدید لپ‌تاپ‌های هوشمند و قدرتمند</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- کتابخانه‌های محلی GSAP و ScrollTrigger از پوشه libs -->
+  <script src="./libs/gsap.min.js"></script>
+  <script src="./libs/ScrollTrigger.min.js"></script>
+
+  <!-- اتصال ماژول‌های محلی Three.js (r170) بدون نیاز به CDN -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./libs/three/build/three.module.js",
+      "three/addons/": "./libs/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+<div class="bg-grid-overlay" aria-hidden="true"></div>
+
+  <!-- نوار ناوبری -->
+  <header class="navbar">
+    <a href="#hero" class="brand-lockup">
+      <span class="brand-mark">ن</span>
+      <span id="nav-brand-name">نیواد دیجیتال</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#showcase">ویترین سه‌بعدی</a></li>
+      <li><a href="#dashboard">تحلیل سخت‌افزار</a></li>
+      <li><a href="#hologram">مزایای نیواد</a></li>
+      <li><a href="#outro">مشاوره خرید</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button type="button" class="btn btn-ghost" id="open-customizer-btn" title="ویرایشگر سریع">
+        ⚙ ویرایشگر
+      </button>
+      <button type="button" class="btn btn-primary" id="nav-order-btn">
+        مشاوره تخصصی
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       بخش ۰: هیرو سکشن با انیمیشن GlowHorizon
+       ========================================================================= -->
+  <section id="hero" class="hero-section">
+    <div class="glow-horizon-stage" aria-hidden="true">
+      <div class="glow-horizon-wrapper" id="glow-horizon-wrapper">
+        <div class="glow-arc glow-arc-white" id="arc-white"></div>
+        <div class="glow-arc glow-arc-violet" id="arc-violet"></div>
+        <div class="glow-arc glow-arc-indigo" id="arc-indigo"></div>
+        <div class="glow-arc glow-arc-core" id="arc-core"></div>
+      </div>
+      <div class="glow-horizon-cyan-mist"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge" id="hero-badge">
+        <span class="pulse-dot"></span>
+        <span>نسل ۲۰۲۵ لپ‌تاپ‌های مهندسی، گیمینگ و هوش مصنوعی</span>
+      </div>
+
+      <h1 class="hero-title" id="hero-title">
+        ایده‌های بزرگ، قدرت پردازشی آینده را می‌طلبند
+      </h1>
+
+      <p class="hero-subtitle" id="hero-subtitle">
+        در نیواد دیجیتال، جدیدترین لپ‌تاپ‌های پرچمدار را با نمایش سه‌بعدی، تحلیل واقعی بنچمارک‌ها و گارانتی تخصصی مقایسه و انتخاب کنید.
+      </p>
+
+      <div class="hero-cta-row" id="hero-cta-row">
+        <a href="#showcase" class="btn btn-primary">مشاهده لپ‌تاپ‌های برتر</a>
+        <a href="#dashboard" class="btn btn-ghost">مقایسه بنچمارک‌ها</a>
+      </div>
+
+      <div class="hero-metrics" id="hero-metrics">
+        <div class="hero-metric-pill">
+          <strong>+۴۸ مدل</strong>
+          <span>لپ‌تاپ پرچمدار و تخصصی</span>
+        </div>
+        <div class="hero-metric-pill">
+          <strong>۷۲ ساعت</strong>
+          <span>تست سلامت و مهلت بررسی</span>
+        </div>
+        <div class="hero-metric-pill">
+          <strong>۲۴ ماه</strong>
+          <span>گارانتی طلایی نیواد دیجیتال</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="#showcase" class="scroll-cue" aria-label="اسکرول به پایین">
+      <span class="scroll-mouse"></span>
+      <span>اسکرول کنید</span>
+    </a>
+  </section>
+
+  <!-- =========================================================================
+       بخش ۱: پنجره مرورگر شیشه‌ای معلق + لپ‌تاپ سه‌بعدی Three.js
+       ========================================================================= -->
+  <section id="showcase" class="content-section">
+    <div class="section-header reveal-up">
+      <span class="section-eyebrow">3D INTERACTIVE SHOWCASE</span>
+      <h2 class="section-title">لپ‌تاپ آینده را از هر زاویه لمس کنید</h2>
+      <p class="section-desc">
+        مدل مورد نظرتان را انتخاب کنید؛ تصویر استودیویی لپ‌تاپ، مشخصات فنی و بنچمارک‌ها به‌صورت زنده تغییر می‌کنند.
+      </p>
+    </div>
+
+    <div class="browser-showcase-wrap reveal-up">
+      <div class="floating-chip-rail" id="model-tabs"></div>
+
+      <div class="browser-frame">
+        <div class="browser-topbar">
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <div class="browser-url">nivaddigital.ir/showcase/<span id="url-slug">pro-x16</span></div>
+          <div style="font-size:0.74rem;color:var(--accent-cyan);font-weight:700;">Studio Showcase HD</div>
+        </div>
+
+        <div class="browser-split">
+          <!-- سمت روشن با کنتراست بالا (الهام مستقیم از فریم ۰:۰۶ پینترست) -->
+          <div class="split-light-panel">
+            <div>
+              <span class="split-tag" id="laptop-badge">پرچمدار رندرینگ و AI</span>
+              <h3 id="laptop-name">نیواد پرو X16 OLED</h3>
+              <p id="laptop-desc">
+                بدنه یکپارچه آلومینیوم هوافضا، نمایشگر ۲۴۰ هرتز با دقت رنگ سینمایی و سیستم خنک‌کننده اتاقک بخار برای پردازش‌های سنگین.
+              </p>
+
+              <div class="spec-mini-grid" id="laptop-specs-grid"></div>
+            </div>
+
+            <div class="split-bottom-bar">
+              <div class="price-block">
+                <strong id="laptop-price">۱۲۸,۵۰۰,۰۰۰ تومان</strong>
+                <span>تحویل اکسپرس + نصب نرم‌افزارهای تخصصی</span>
+              </div>
+              <button type="button" class="btn btn-dark" id="order-selected-btn">
+                ثبت سفارش / مشاوره
+              </button>
+            </div>
+          </div>
+
+          <!-- سمت تیره با تصویر واقعی لپ‌تاپ و پارالاکس تعاملی -->
+          <div class="split-dark-panel">
+            <div class="canvas-hint">نمای واقعی استودیویی ✨</div>
+            <div class="laptop-stage" id="laptop-stage">
+              <div class="laptop-aura" id="laptop-aura"></div>
+              <img id="laptop-photo" class="laptop-photo" src="./assets/laptop-pro-x16.jpg" alt="نیواد پرو X16 OLED" />
+            </div>
+            <div class="slider-dots" id="slider-dots"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       بخش ۲: داشبورد ۳ ستونه تحلیل سخت‌افزار و جریان خرید
+       ========================================================================= -->
+  <section id="dashboard" class="content-section">
+    <div class="section-header reveal-up">
+      <span class="section-eyebrow">PERFORMANCE & BENCHMARK ANALYTICS</span>
+      <h2 class="section-title">داشبورد هوشمند مقایسه و فرآیند تحویل</h2>
+      <p class="section-desc">
+        امتیاز واقعی پردازنده، گرافیک، باتری و خنک‌کنندگی مدل انتخابی را در کنار مراحل کنترل کیفیت نیواد دیجیتال ببینید.
+      </p>
+    </div>
+
+    <div class="dashboard-shell reveal-up">
+      <div class="dashboard-grid">
+        <!-- ستون ۱: نمودار بنچمارک و منحنی پایداری -->
+        <div class="glass-card">
+          <div class="card-head">
+            <h4>بنچمارک زنده سخت‌افزار</h4>
+            <span class="card-pill" id="bench-model-pill">Pro X16</span>
+          </div>
+
+          <div class="bench-list" id="bench-list"></div>
+
+          <div class="area-chart-box">
+            <svg viewBox="0 0 320 110" width="100%" height="100%" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.0" />
+                </linearGradient>
+              </defs>
+              <path id="chart-area-path" d="M0,90 Q60,72 110,55 T210,32 T320,16 L320,110 L0,110 Z" fill="url(#areaGrad)" />
+              <path id="chart-line-path" d="M0,90 Q60,72 110,55 T210,32 T320,16" fill="none" stroke="#00e5ff" stroke-width="3" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- ستون ۲: دیاگرام جریان کار + نمودار دایره‌ای Donut + ترمینال مشخصات -->
+        <div class="workflow-stack">
+          <div class="glass-card">
+            <div class="card-head">
+              <h4>مسیر انتخاب تا تحویل نیواد</h4>
+              <span class="card-pill">۴ مرحله شفاف</span>
+            </div>
+
+            <div class="node-flow">
+              <div class="flow-node">
+                <div class="flow-node-num">01 / نیازسنجی</div>
+                <h5>تطبیق با کاربری شما</h5>
+                <p>پیشنهاد دقیق بر اساس برنامه‌نویسی، رندر سه‌بعدی یا بازی.</p>
+              </div>
+              <div class="flow-node">
+                <div class="flow-node-num">02 / تست لابراتوار</div>
+                <h5>کنترل حرارت و پیکسل</h5>
+                <p>بررسی کامل صفحه OLED، باتری و استرس‌تست پردازنده.</p>
+              </div>
+              <div class="flow-node">
+                <div class="flow-node-num">03 / شخصی‌سازی</div>
+                <h5>ارتقای رم و SSD</h5>
+                <p>نصب رم DDR5 و درایو NVMe با حفظ کامل گارانتی.</p>
+              </div>
+              <div class="flow-node">
+                <div class="flow-node-num">04 / تحویل ایمن</div>
+                <h5>ارسال بیمه شده</h5>
+                <p>بسته‌بندی ضدضربه همراه با پشتیبانی فنی ۲۴ ماهه.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="donut-kpi-row">
+              <div class="donut-wrap">
+                <svg width="106" height="106" viewBox="0 0 106 106">
+                  <circle cx="53" cy="53" r="42" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="10" />
+                  <circle id="donut-progress" cx="53" cy="53" r="42" fill="none" stroke="#00e5ff" stroke-width="10" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="10" />
+                </svg>
+                <span class="donut-value" id="donut-value">۹۸٪</span>
+              </div>
+              <div>
+                <h4 style="font-size:0.95rem;margin-bottom:6px;">شاخص رضایت و اصالت سخت‌افزار</h4>
+                <div class="terminal-snippet" id="terminal-spec">
+                  &gt; gpu: RTX 4080 12GB<br />
+                  &gt; temp_load: 68°C (Optimal)<br />
+                  &gt; status: VERIFIED_NIVAD_QA
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ستون ۳: نظرات کاربران و متخصصان -->
+        <div class="glass-card">
+          <div class="card-head">
+            <h4>تجربه خریداران</h4>
+            <span class="card-pill">۴.۹ / ۵</span>
+          </div>
+          <div class="review-list" id="review-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       بخش ۳: صحنه هولوگرافیک سه‌بعدی با حلقه‌های مداری Three.js
+       ========================================================================= -->
+  <section id="hologram" class="content-section">
+    <div class="section-header reveal-up">
+      <span class="section-eyebrow">HOLOGRAPHIC ECOSYSTEM</span>
+      <h2 class="section-title">چرا حرفه‌ای‌ها نیواد دیجیتال را انتخاب می‌کنند؟</h2>
+      <p class="section-desc">
+        ترکیب تضمین سخت‌افزاری، مشاوره فنی واقعی و خدمات پس از فروش سریع در یک اکوسیستم دیجیتال.
+      </p>
+    </div>
+
+    <div class="holo-stage-card reveal-up">
+      <div id="holo-3d-container"></div>
+
+      <div class="holo-kpi-col">
+        <div class="holo-kpi-card">
+          <strong>۱۰۰٪ اورجینال</strong>
+          <span>استعلام سریال مستقیم از کارخانه</span>
+          <p>ارائه فاکتور رسمی و کد رجیستری بین‌المللی برای تمام مدل‌ها.</p>
+        </div>
+        <div class="holo-kpi-card amber">
+          <strong>ارتقای آنی</strong>
+          <span>شخصی‌سازی رم تا ۶۴ گیگابایت</span>
+          <p>تنظیم دقیق کانفیگ پیش از ارسال بدون ابطال گارانتی.</p>
+        </div>
+      </div>
+
+      <div class="holo-center-spacer">
+        <div class="holo-center-label">موتور هولوگرافیک زنده Three.js + ScrollTrigger</div>
+      </div>
+
+      <div class="holo-kpi-col">
+        <div class="holo-kpi-card amber">
+          <strong>تست ۷۲ ساعته</strong>
+          <span>ضمانت بازگشت بدون قیدوشرط</span>
+          <p>در صورت کوچک‌ترین مغایرت فنی، دستگاه بی‌درنگ تعویض می‌شود.</p>
+        </div>
+        <div class="holo-kpi-card">
+          <strong>پشتیبانی ۲۴/۷</strong>
+          <span>تیم مهندسی سخت‌افزار</span>
+          <p>نصب درایورها، بهینه‌سازی سیستم و مشاوره رایگان پس از خرید.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       بخش ۴: پایان‌بندی برند نیواد دیجیتال
+       ========================================================================= -->
+  <footer id="outro" class="outro-section">
+    <div class="outro-emblem">ن</div>
+    <h2 class="outro-brand" id="outro-brand-name">نیواد دیجیتال</h2>
+    <p class="outro-slogan">ایده شما، قدرت سخت‌افزار ما — YOUR IDEA, OUR TECHNOLOGY</p>
+    <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+      <button type="button" class="btn btn-primary" id="footer-order-btn">دریافت مشاوره رایگان خرید</button>
+      <a href="#hero" class="btn btn-ghost">بازگشت به بالا ↑</a>
+    </div>
+    <p class="footer-note">© ۱۴۰۵ نیواد دیجیتال — طراحی شده با GSAP، ScrollTrigger و Three.js (کاملاً قابل ویرایش)</p>
+  </footer>
+
+  <!-- =========================================================================
+       پنل ویرایشگر سریع (برای دستکاری زنده توسط کاربر)
+       ========================================================================= -->
+  <aside class="customizer-drawer" id="customizer-drawer" aria-label="ویرایشگر سریع قالب">
+    <div class="drawer-head">
+      <strong style="font-size:1rem;">⚙ ویرایشگر سریع نیواد</strong>
+      <button type="button" class="btn btn-ghost" id="close-customizer-btn" style="padding:5px 12px;">✕</button>
+    </div>
+
+    <div class="drawer-group">
+      <label for="cfg-brand">نام برند</label>
+      <input id="cfg-brand" class="drawer-input" type="text" value="نیواد دیجیتال" />
+    </div>
+
+    <div class="drawer-group">
+      <label for="cfg-headline">تیتر اصلی هیرو</label>
+      <input id="cfg-headline" class="drawer-input" type="text" value="ایده‌های بزرگ، قدرت پردازشی آینده را می‌طلبند" />
+    </div>
+
+    <div class="drawer-group">
+      <label for="cfg-horizon-variant">جهت افکت ورود GlowHorizon</label>
+      <select id="cfg-horizon-variant" class="drawer-select">
+        <option value="top" selected>از بالا (top)</option>
+        <option value="bottom">از پایین (bottom)</option>
+        <option value="left">از چپ (left)</option>
+        <option value="right">از راست (right)</option>
+      </select>
+    </div>
+
+    <div class="drawer-group">
+      <label>پالت رنگی نورپردازی</label>
+      <div class="theme-swatches" id="theme-swatches">
+        <button type="button" class="swatch-btn active" data-cyan="#00e5ff" data-violet="#a558fb" data-indigo="#4922e5" style="background:linear-gradient(135deg,#00e5ff,#4922e5);" title="آبی الکتریک + بنفش"></button>
+        <button type="button" class="swatch-btn" data-cyan="#38bdf8" data-violet="#0ea5e9" data-indigo="#1d4ed8" style="background:linear-gradient(135deg,#38bdf8,#1d4ed8);" title="آبی سایبری"></button>
+        <button type="button" class="swatch-btn" data-cyan="#34d399" data-violet="#10b981" data-indigo="#047857" style="background:linear-gradient(135deg,#34d399,#047857);" title="سبز زمردی"></button>
+        <button type="button" class="swatch-btn" data-cyan="#fbbf24" data-violet="#f97316" data-indigo="#b45309" style="background:linear-gradient(135deg,#fbbf24,#b45309);" title="طلایی کهربایی"></button>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="apply-replay-btn" style="width:100%;margin-bottom:10px;">
+      اعمال و پخش مجدد هیرو
+    </button>
+    <button type="button" class="btn btn-ghost" id="copy-config-btn" style="width:100%;">
+      📋 کپی کد تنظیمات (config.js)
+    </button>
+  </aside>
+
+  <!-- مودال ثبت درخواست مشاوره/سفارش -->
+  <div class="modal-backdrop" id="order-modal">
+    <div class="modal-box">
+      <div class="drawer-head">
+        <strong style="font-size:1.05rem;">درخواست مشاوره و خرید</strong>
+        <button type="button" class="btn btn-ghost" id="close-modal-btn" style="padding:4px 12px;">✕</button>
+      </div>
+      <form id="order-form">
+        <div class="drawer-group">
+          <label for="order-model">مدل انتخاب‌شده</label>
+          <input id="order-model" class="drawer-input" type="text" readonly />
+        </div>
+        <div class="drawer-group">
+          <label for="order-name">نام و نام خانوادگی</label>
+          <input id="order-name" class="drawer-input" type="text" placeholder="مثلاً علی محمدی" required />
+        </div>
+        <div class="drawer-group">
+          <label for="order-phone">شماره تماس</label>
+          <input id="order-phone" class="drawer-input" type="tel" placeholder="0912xxxxxxx" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">ثبت درخواست مشاوره</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">پیام</div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
